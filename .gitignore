@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Vendor material is not published. Keep your own copy here; it stays untracked.
+/test_data/9342CN programming guide - 9018-04273.pdf
