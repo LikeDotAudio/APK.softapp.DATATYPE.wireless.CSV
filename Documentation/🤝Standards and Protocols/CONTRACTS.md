@@ -74,6 +74,20 @@ The file is compiled into the binary (`SRC/src/lib.rs:37`).
 - MQTT, through the shared runner `apk-plugin-runner` and `apkaudio-contracts`, tag `sdk-v2.5` (`SRC/Cargo.toml:37`).
 - MHz frequencies; ITU band names VHF and UHF for the carrier `band` leaf.
 
+## Self-test, build and dependency contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| `APK.audio/System/Protocols/wireless_csv/outgoing/selftest_run` | the runner answers it with the report of `self_test(depth)`. Checks, all of depth `Own`: `landing_spots_build`, `config_section_still_names_this_module`, `a_job_round_trips_through_the_parser` (a zone/group CSV; expects `ok` and 4 records) | `SRC/src/self_test.rs` |
+| Job packet limit | MQTT maximum packet = `max_job_bytes / 3 * 4 + 64 KiB` | `SRC/src/lib.rs`, `run_job_agent` |
+| Health check timing | every 60 s (start 5 s, start period 20 s), timeout 5 s, 3 retries | `Docker/docker-compose.yml` |
+| Networks | `default` = `workers`; `bus` = external `apk-audio_default` | `Docker/docker-compose.yml` |
+| Image | `worker-wireless-csv:local`; user `worker`, uid 10001 | `Docker/Dockerfile` |
+| Python package `apk-wireless-import` 2.0.0 | Python 3.9 or later; installed from subdirectory `SRC/python` of this repository at a git rev | `SRC/python/pyproject.toml` |
+| Cargo feature `worker` of `apkaudio-wireless-kernel` | adds the `job` module; parsers build without it | `SRC/kernel/Cargo.toml:25` |
+| `IMPORT.file.CSV` result | `(headers, rows)` from `oaRustCore.csv_parser.convert_csv_unknown`; headers include `ZONE`, `NAME`, `FREQ_MHZ`; a missing file or a row with a wrong field count raises `OSError` (tests) | `IMPORT.file.CSV/Tests/test_negative_paths.py`, `test_rust_csv_parser.py` |
+| `CSVParser.convert_csv_unknown(file_path)` | class wrapper; imports `oaRustCore` without a guard | `IMPORT.file.CSV/Methods/csv_parser.py:27` |
+
 ## Names in the source that are not contracts
 
 The source holds these names. Each one is not a contract, for the reason given.
@@ -82,3 +96,11 @@ The source holds these names. Each one is not a contract, for the reason given.
 |---|---|---|
 | `APK.audio/System/Protocols/wireless_test/Device/wireless_test_plan_` | `SRC/src/carriers.rs:257` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/<token>/Device/{key}/{leaf}` |
 | `APK.audio/System/Protocols/wireless_csv/Device/wireless_csv_plan_` | `SRC/src/lib.rs:238` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/<token>/Device/{key}/{leaf}` |
+
+## Audit coverage
+
+Audit of 2026-12-24.
+
+Read: `SRC/src/lib.rs` (code), `SRC/src/carriers.rs` (read once; the file is byte-identical in the five wireless repositories), `SRC/src/bin/apk-plugin-health.rs` (identical), `SRC/src/bin/apk-worker-*.rs`, `SRC/agent.toml`, `SRC/config.ini`, `SRC/check.sh`, `display.json`, `Docker/docker-compose.yml`, `Docker/Dockerfile`, `SRC/Cargo.toml`, `SRC/importer/src/lib.rs`, `SRC/kernel/src/*.rs`, `SRC/src/self_test.rs`, the three other `Cargo.toml` files and `pyproject.toml`, `SRC/python/**`, `SRC/importer/tests/fixtures.rs`, `IMPORT.file.CSV/` (`Entry.py`, `Methods/`, `FileReaders/from_csv_unknown.py`, `__init__.py`, `Tests/*.py`), `.gitignore`, `README.md`, the first 3 lines of each CSV fixture.
+
+Not read: `SRC/Cargo.lock`, the rest of the CSV fixtures (bulk data), the empty `__init__.py` files.
