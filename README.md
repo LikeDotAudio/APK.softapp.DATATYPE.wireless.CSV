@@ -101,7 +101,7 @@ shape, without `schema` or `result`.)
   self-test door and the retained self-description at `wireless_csv/incoming/api`.
 - `SRC/src/self_test.rs` runs a five-row CSV through `handle_job` and expects 4 records.
 - The crate names `apk-plugin-runner` and `apkaudio-contracts` from APK.plugin.SDK by tag
-  (`sdk-v0.9`), like the THICK plugins; Cargo.lock pins the git sources, and the image
+  (`sdk-v2.5`), like the THICK plugins; Cargo.lock pins the git sources, and the image
   (`Docker/Dockerfile`) builds from this repository's `SRC/` alone. The runtime is `debian:bookworm-slim`, user
   `worker` (uid 10001). Compose runs it `read_only`, `cap_drop: [ALL]`, no published port, on
   the `workers` network plus `apk-audio_default` to reach the broker as `broker:1883`.
@@ -215,6 +215,13 @@ worker restarts; presence then says them offline after `presence_inactive_after_
   (the old runner printed and exited 0 until it was fixed, then moved here as a test).
 - **Keep going on a bad row.** Unreadable records and cells that are not a frequency in range
   are skipped, not fatal (`rdr.records().flatten()`, the 100–3000 MHz guard).
+
+## Manual, contracts and character
+
+- [Operator manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+- [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
