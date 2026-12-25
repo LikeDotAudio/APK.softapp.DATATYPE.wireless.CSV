@@ -73,3 +73,12 @@ The file is compiled into the binary (`SRC/src/lib.rs:37`).
 
 - MQTT, through the shared runner `apk-plugin-runner` and `apkaudio-contracts`, tag `sdk-v2.5` (`SRC/Cargo.toml:37`).
 - MHz frequencies; ITU band names VHF and UHF for the carrier `band` leaf.
+
+## Names in the source that are not contracts
+
+The source holds these names. Each one is not a contract, for the reason given.
+
+| Name | File and line | Why |
+|---|---|---|
+| `APK.audio/System/Protocols/wireless_test/Device/wireless_test_plan_` | `SRC/src/carriers.rs:257` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/<token>/Device/{key}/{leaf}` |
+| `APK.audio/System/Protocols/wireless_csv/Device/wireless_csv_plan_` | `SRC/src/lib.rs:238` | test value in unit test code: instance of pattern `APK.audio/System/Protocols/<token>/Device/{key}/{leaf}` |
