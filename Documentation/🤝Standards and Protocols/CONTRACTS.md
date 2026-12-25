@@ -9,7 +9,7 @@ Each line gives the code that keeps the contract. Paths are relative to this rep
 | `APK.audio/System/Protocols/wireless_csv/outgoing/job` | subscribe | no | `{job_id, filename?, text? \| content_b64?}` | `SRC/src/lib.rs:6` |
 | `APK.audio/System/Protocols/wireless_csv/incoming/result` | publish | no | `{schema:1, job_id, tool, ok, result, error, elapsed_ms}` | `SRC/src/lib.rs:7` |
 | `APK.audio/System/Protocols/wireless_csv/incoming/api` | publish | yes | the worker's self description, written by `apk-plugin-runner` | `SRC/src/lib.rs:98` |
-| `APK.audio/System/Protocols/wireless_csv/Device/{key}/{leaf}` | publish | no | one topic per leaf, restated every `restate_s` | `SRC/src/carriers.rs:7`/{leaf}} |
+| `APK.audio/System/Protocols/wireless_csv/Device/{key}/{leaf}` | publish | no | one topic per leaf, restated every `restate_s` | `SRC/src/carriers.rs:7` |
 | `APK.audio/Discovery/wireless_csv/{deviceId}` | publish | per runner | DiscoveryPresence, status `discovered` | `SRC/src/carriers.rs:8` |
 
 The `text` field wins over `content_b64`. A job over `max_job_bytes`, or without a `job_id`, is answered with `ok: false`. The job reader is `read_file_job` in the wireless kernel (DATATYPE.wireless.CSV, `SRC/kernel/src/job.rs`). `tool` is `DATATYPE.wireless.CSV` (`SRC/src/lib.rs:34`).
